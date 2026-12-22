@@ -292,6 +292,7 @@ module Omnidocx
               if e.name.include?("word/media/image")
                 # media files from header & footer from first document shouldn't be changed
                 if head_foot_media["doc#{doc_cnt}"].include?(e.name.gsub("word/media/", ""))
+                  next unless doc_cnt == 0
                   e_name = e.name
                 else
                   e_name = e.name.gsub(/image[0-9]*./, "image#{cnt}.")
